@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Recruiter Dashboard Clock</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#F7F4EE;
+    font-family:Inter, sans-serif;
+}
+
+
+.dashboard{
+
+    width:330px;
+
+    background:#FCFAF5;
+
+    border-radius:24px;
+
+    padding:28px;
+
+    text-align:center;
+
+    border:1px solid #D8D0C4;
+
+    box-shadow:
+    0 12px 35px rgba(0,0,0,.08);
+
+}
+
+
+.clock{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:6px;
+
+}
+
+
+.flip{
+
+    width:52px;
+
+    height:62px;
+
+    background:#E8E1D5;
+
+    border-radius:10px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-family:"DM Serif Display", serif;
+
+    font-size:38px;
+
+    color:#454540;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+
+.flip:after{
+
+    content:"";
+
+    position:absolute;
+
+    height:1px;
+
+    width:100%;
+
+    background:#CFC6B8;
+
+    top:50%;
+
+}
+
+
+.flip.animate{
+
+    animation:turn .4s ease;
+
+}
+
+
+@keyframes turn{
+
+    0%{
+        transform:rotateX(0);
+    }
+
+    50%{
+        transform:rotateX(-90deg);
+    }
+
+    100%{
+        transform:rotateX(0);
+    }
+
+}
+
+
+.colon{
+
+    font-size:32px;
+
+    color:#93A68B;
+
+}
+
+
+.date{
+
+    margin-top:18px;
+
+    font-size:14px;
+
+    color:#8B867D;
+
+}
+
+
+.section-title{
+
+    margin-top:25px;
+
+    text-align:left;
+
+    font-weight:600;
+
+    color:#454540;
+
+}
+
+
+.metrics{
+
+    margin-top:12px;
+
+}
+
+
+.metric{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    background:#F3EEE5;
+
+    padding:10px 14px;
+
+    margin-bottom:8px;
+
+    border-radius:12px;
+
+    font-size:13px;
+
+    color:#65675E;
+
+}
+
+
+.number{
+
+    font-weight:600;
+
+    color:#7D9276;
+
+}
+
+
+.quote{
+
+    margin-top:20px;
+
+    font-size:13px;
+
+    font-style:italic;
+
+    color:#7C8378;
+
+    min-height:35px;
+
+}
+
+
+.brand{
+
+    margin-top:20px;
+
+    font-size:10px;
+
+    letter-spacing:2px;
+
+    color:#A49C90;
+
+    text-transform:uppercase;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="dashboard">
+
+
+<div class="clock">
+
+<div class="flip" id="h1">0</div>
+<div class="flip" id="h2">0</div>
+
+<div class="colon">:</div>
+
+<div class="flip" id="m1">0</div>
+<div class="flip" id="m2">0</div>
+
+</div>
+
+
+<div class="date" id="date"></div>
+
+
+
+<div class="section-title">
+Today's Activity
+</div>
+
+
+<div class="metrics">
+
+<div class="metric">
+<span>Client Outreach</span>
+<span class="number">10</span>
+</div>
+
+
+<div class="metric">
+<span>Candidate Calls</span>
+<span class="number">5</span>
+</div>
+
+
+<div class="metric">
+<span>Follow Ups</span>
+<span class="number">8</span>
+</div>
+
+
+</div>
+
+
+<div class="quote" id="quote"></div>
+
+
+<div class="brand">
+Recruiter Command Center
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+const quotes=[
+
+"Relationships create opportunities.",
+
+"Pipeline today. Placements tomorrow.",
+
+"Follow up is where opportunities happen.",
+
+"Great recruiters build great connections.",
+
+"Consistency fills your pipeline."
+
+];
+
+
+function updateClock(){
+
+let now=new Date();
+
+
+let hours=now.getHours();
+
+let minutes=now.getMinutes();
+
+
+hours=hours%12 || 12;
+
+
+let time=
+String(hours).padStart(2,"0")
++
+String(minutes).padStart(2,"0");
+
+
+let ids=["h1","h2","m1","m2"];
+
+
+ids.forEach((id,index)=>{
+
+let box=document.getElementById(id);
+
+
+if(box.innerHTML!==time[index]){
+
+box.classList.remove("animate");
+
+void box.offsetWidth;
+
+box.classList.add("animate");
+
+box.innerHTML=time[index];
+
+}
+
+});
+
+
+document.getElementById("date").innerHTML =
+now.toLocaleDateString([],{
+
+weekday:"long",
+
+month:"long",
+
+day:"numeric"
+
+});
+
+
+}
+
+
+
+function changeQuote(){
+
+let quote =
+quotes[Math.floor(Math.random()*quotes.length)];
+
+document.getElementById("quote").innerHTML =
+"“"+quote+"”";
+
+}
+
+
+
+updateClock();
+
+changeQuote();
+
+
+setInterval(updateClock,1000);
+
+setInterval(changeQuote,60000);
+
+
+</script>
+
+
+</body>
+</html>
